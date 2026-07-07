@@ -1,0 +1,33 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="todo-form">
+  <h2>Add a new task</h2>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" placeholder="What needs to be done?" />
+    @if (titleControl.hasError('required') && titleControl.touched) {
+      <mat-error>Title is required</mat-error>
+    }
+    @if (titleControl.hasError('maxlength')) {
+      <mat-error>Title cannot exceed 200 characters</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Description (optional)</mat-label>
+    <textarea matInput formControlName="description" rows="2" placeholder="Add more detail..."></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="priority-field">
+    <mat-label>Priority</mat-label>
+    <mat-select formControlName="priority">
+      @for (p of priorities; track p) {
+        <mat-option [value]="p">{{ p | titlecase }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" class="submit-btn">
+    <mat-icon>add</mat-icon>
+    Add Task
+  </button>
+</form>

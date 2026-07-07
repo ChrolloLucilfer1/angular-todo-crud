@@ -1,0 +1,40 @@
+<div class="todo-list-container">
+  <app-todo-form (createTodo)="onCreate($event)"></app-todo-form>
+
+  @if (todoService.loading()) {
+    <div class="loading-state">
+      <mat-spinner diameter="36"></mat-spinner>
+      <p>Loading tasks...</p>
+    </div>
+  } @else if (todoService.error()) {
+    <div class="error-state">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ todoService.error() }}</p>
+    </div>
+  } @else {
+    <div class="list-header">
+      <span class="remaining-count">{{ remainingCount() }} task(s) remaining</span>
+      <mat-button-toggle-group [value]="filter()" (change)="setFilter($event.value)">
+        <mat-button-toggle value="all">All</mat-button-toggle>
+        <mat-button-toggle value="active">Active</mat-button-toggle>
+        <mat-button-toggle value="completed">Completed</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    @if (filteredTodos().length === 0) {
+      <div class="empty-state">
+        <mat-icon>checklist</mat-icon>
+        <p>No tasks here. Add one above to get started.</p>
+      </div>
+    } @else {
+      @for (todo of filteredTodos(); track todo._id) {
+        <app-todo-item
+          [todo]="todo"
+          (toggleTodo)="onToggle($event)"
+          (deleteTodo)="onDelete($event)"
+          (updateTodo)="onUpdate($event)"
+        ></app-todo-item>
+      }
+    }
+  }
+</div>

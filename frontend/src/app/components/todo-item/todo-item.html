@@ -1,0 +1,45 @@
+<div class="todo-item" [class.completed]="todo().completed">
+  @if (!isEditing()) {
+    <mat-checkbox [checked]="todo().completed" (change)="onToggle()" class="todo-checkbox"></mat-checkbox>
+
+    <div class="todo-content">
+      <div class="todo-title-row">
+        <span class="todo-title" [class.strikethrough]="todo().completed">{{ todo().title }}</span>
+        <mat-chip [color]="priorityColor()" [highlighted]="true" class="priority-chip">
+          {{ todo().priority }}
+        </mat-chip>
+      </div>
+      @if (todo().description) {
+        <p class="todo-description">{{ todo().description }}</p>
+      }
+    </div>
+
+    <div class="todo-actions">
+      <button mat-icon-button (click)="startEdit()" aria-label="Edit task">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="onDelete()" aria-label="Delete task">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  } @else {
+    <div class="todo-edit-form">
+      <mat-form-field appearance="outline" class="edit-title-field">
+        <mat-label>Title</mat-label>
+        <input matInput [(ngModel)]="editTitle" />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="edit-desc-field">
+        <mat-label>Description</mat-label>
+        <textarea matInput [(ngModel)]="editDescription" rows="1"></textarea>
+      </mat-form-field>
+      <div class="edit-actions">
+        <button mat-icon-button color="primary" (click)="saveEdit()" aria-label="Save">
+          <mat-icon>check</mat-icon>
+        </button>
+        <button mat-icon-button (click)="cancelEdit()" aria-label="Cancel">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+  }
+</div>
